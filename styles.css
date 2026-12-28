@@ -1,0 +1,424 @@
+/* styles.css - Tactile ASMR Squishy Game UI */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e6dfd3;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #1f1d1a;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile-first container: edge-to-edge on mobile, sleek centered phone frame on desktop */
+.app-shell {
+  width: 100%;
+  height: 100%;
+  max-width: 460px;
+  max-height: 940px;
+  display: flex;
+  flex-direction: column;
+  background: #faf7f2;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(48, 35, 20, 0.18);
+}
+
+@media (min-width: 500px) and (min-height: 760px) {
+  .app-shell {
+    height: 95vh;
+    border-radius: 28px;
+    border: 1px solid rgba(120, 98, 72, 0.22);
+  }
+}
+
+/* Top Wooden Baking Tray & Crinkled Parchment Sheet */
+.stage-tray {
+  flex: 1 1 auto;
+  min-height: 300px;
+  background: linear-gradient(145deg, #d7c4a9 0%, #c4ad8e 50%, #b59c7b 100%);
+  padding: 10px 8px 8px 8px;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+}
+
+.parchment-sheet {
+  flex: 1;
+  position: relative;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 38% 34%, #fbfaf7 0%, #f3f0ea 58%, #e8e3da 100%);
+  box-shadow:
+    0 4px 14px rgba(55, 38, 18, 0.22),
+    inset 0 0 36px rgba(180, 165, 142, 0.22);
+  overflow: hidden;
+  transform: rotate(-0.4deg);
+}
+
+/* Subtle organic baking paper fold lines */
+.paper-crease {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.crease-1 {
+  inset: -20%;
+  background: linear-gradient(
+    118deg,
+    transparent 46%,
+    rgba(255, 255, 255, 0.75) 48.5%,
+    rgba(195, 184, 168, 0.24) 49.4%,
+    transparent 52%
+  );
+}
+
+.crease-2 {
+  inset: -20%;
+  background: linear-gradient(
+    24deg,
+    transparent 62%,
+    rgba(195, 184, 168, 0.18) 64%,
+    rgba(255, 255, 255, 0.65) 64.8%,
+    transparent 67%
+  );
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.interactive-canvas {
+  touch-action: none;
+  cursor: grab;
+}
+
+.interactive-canvas:active {
+  cursor: grabbing;
+}
+
+.burst-hint {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(31, 22, 56, 0.78);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease;
+}
+
+.burst-hint.hidden {
+  opacity: 0;
+}
+
+/* Bottom Control Panel */
+.control-panel {
+  flex: 0 0 auto;
+  background: #faf7f2;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(175, 160, 140, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+
+/* Row 1: Status & Sound/Vibrate Toggles */
+.status-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toy-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.playing-badge {
+  background: #177a68;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.toy-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #1f1d1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toy-tip {
+  font-size: 12.5px;
+  color: #7c746b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.pill-toggle {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ece7de;
+  color: #847c73;
+  transition: transform 0.12s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.pill-toggle.active {
+  background: #dff0ec;
+  color: #125d4f;
+}
+
+.pill-toggle:active {
+  transform: scale(0.94);
+}
+
+/* Row 2: Category Filter Pills */
+.category-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+
+.category-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-pill {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  background: #f2ece1;
+  color: #4f4840;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+}
+
+.cat-pill.active {
+  background: #177a68;
+  color: #ffffff;
+}
+
+.cat-pill:active {
+  transform: scale(0.95);
+}
+
+/* Row 3: Horizontal Toy Carousel */
+.toy-carousel {
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 1px;
+}
+
+.toy-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.toy-card {
+  flex: 0 0 80px;
+  height: 88px;
+  border-radius: 13px;
+  border: none;
+  background: #f3efe7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px 7px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.toy-card:active {
+  transform: scale(0.95);
+}
+
+.toy-card.active {
+  background: #177a68;
+  box-shadow: 0 5px 14px rgba(23, 122, 104, 0.28);
+}
+
+.toy-card-thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(40, 28, 15, 0.18));
+  pointer-events: none;
+}
+
+.toy-card-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #3a342e;
+  white-space: nowrap;
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toy-card.active .toy-card-name {
+  color: #ffffff;
+}
+
+.toy-tag {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  line-height: 1.25;
+}
+
+.tag-peel {
+  background: #f08519;
+}
+
+.tag-burst {
+  background: #ec682c;
+}
+
+.tag-new {
+  background: #d48217;
+}
+
+/* Row 4: Bottom Dual Action Bar */
+.action-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.action-btn {
+  border: none;
+  border-radius: 15px;
+  height: 58px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.97);
+}
+
+.btn-again {
+  background: #f1ece2;
+  color: #1f1d1a;
+}
+
+.btn-next {
+  background: #146c5e;
+  color: #ffffff;
+  position: relative;
+  box-shadow: 0 6px 16px rgba(20, 108, 94, 0.25);
+}
+
+.btn-thumb {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+}
+
+.btn-label-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.btn-main-text {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.btn-sub-text {
+  font-size: 11.5px;
+  margin-top: 2px;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.speaker-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

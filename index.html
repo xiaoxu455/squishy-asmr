@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#faf7f2" />
+  <title>解压捏捏乐 — 脆皮·剥皮·爆浆 ASMR</title>
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Baking Tray & Parchment Paper Stage -->
+    <main class="stage-tray" id="stageTray">
+      <div class="parchment-sheet" id="parchmentSheet">
+        <!-- Subtle realistic baking paper crease lines -->
+        <div class="paper-crease crease-1"></div>
+        <div class="paper-crease crease-2"></div>
+
+        <!-- WebGL Soft-Body Mesh Canvas + 2D Crisp Shards/Peel Overlay Canvas -->
+        <canvas id="glCanvas" class="stage-canvas"></canvas>
+        <canvas id="overlayCanvas" class="stage-canvas interactive-canvas"></canvas>
+
+        <!-- Burst charging ring indicator (only visible while holding burst toys) -->
+        <div id="burstHint" class="burst-hint hidden">继续按住…马上爆浆！</div>
+      </div>
+    </main>
+
+    <!-- Bottom Control Panel (Video-faithful layout) -->
+    <section class="control-panel">
+      <!-- Status & Haptic/Sound Toggles -->
+      <div class="status-row">
+        <div class="toy-meta">
+          <div class="title-line">
+            <span class="playing-badge">正在捏</span>
+            <h1 id="currentToyName" class="toy-title">流心咸鸭蛋</h1>
+          </div>
+          <p id="currentToyTip" class="toy-tip">按住来回揉，两根手指更过瘾</p>
+        </div>
+
+        <div class="toggle-group">
+          <button id="btnVibrate" class="pill-toggle active" type="button" aria-pressed="true">
+            震动 开
+          </button>
+          <button id="btnSound" class="pill-toggle active" type="button" aria-pressed="true">
+            声音 开
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="category-bar" id="categoryBar" role="tablist"></div>
+
+      <!-- Horizontal Toy Selector Carousel -->
+      <div class="toy-carousel" id="toyCarousel"></div>
+
+      <!-- Dual Bottom Action Buttons: 再来一个 & 下一件 -->
+      <div class="action-bar">
+        <button id="btnReset" class="action-btn btn-again" type="button">
+          <img id="resetThumb" class="btn-thumb" alt="" />
+          <div class="btn-label-group">
+            <span class="btn-main-text">再来一个</span>
+            <span class="btn-sub-text">还捏这件</span>
+          </div>
+        </button>
+
+        <button id="btnNext" class="action-btn btn-next" type="button">
+          <img id="nextThumb" class="btn-thumb" alt="" />
+          <div class="btn-label-group">
+            <span class="btn-main-text">下一件</span>
+            <span id="nextToyName" class="btn-sub-text">耙耙柑</span>
+          </div>
+          <span class="speaker-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07l-1.41-1.41a3 3 0 000-4.24l1.41-1.42zm2.83-2.83a9 9 0 010 12.73l-1.41-1.41a7 7 0 000-9.9l1.41-1.42z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/audio.js?v=4"></script>
+  <script src="js/textures.js?v=4"></script>
+  <script src="js/physics.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
